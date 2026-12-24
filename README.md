@@ -68,6 +68,8 @@ The application includes role-based access control, booking availability protect
 
 
 ## Project Structure
+
+```text
 airbnb/
 ├── controllers/
 │   ├── listings.js
@@ -119,6 +121,7 @@ airbnb/
 ├── package.json
 ├── package-lock.json
 └── Schema.js
+```
 
 ## Installation & Setup
 
