@@ -1,15 +1,26 @@
 {
   "name": "major_project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Wanderlust - Full-stack vacation rental platform",
+  "main": "app.js",
   "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "airbnb",
+    "vacation-rental",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Aniket Kumar",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
     "@mapbox/mapbox-sdk": "^0.16.2",
     "cloudinary": "^2.12.0",

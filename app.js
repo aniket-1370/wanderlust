@@ -12,7 +12,7 @@ const path = require("path");
 const methodOverride = require("method-override");    
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
-const session = require("express-session");
+const session = require("express-session");   
 const flash = require("connect-flash");
 
 // Passport imports
@@ -48,7 +48,10 @@ async function main() {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// SECURITY: HELMET (HTTP Headers)  //
+// ADDED: Trust proxy for Render/Railway deployment
+app.set("trust proxy", 1);
+
+// SECURITY: HELMET (HTTP Headers)
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -94,7 +97,7 @@ app.use(
   })
 );
 
-// SECURITY: RATE LIMITING   //
+// SECURITY: RATE LIMITING
 
 // General limiter
 const generalLimiter = rateLimit({
@@ -115,7 +118,7 @@ app.use(generalLimiter);
 app.use("/login", authLimiter);
 app.use("/signup", authLimiter);
 
-// BODY PARSING & SANITIZATION  //
+// BODY PARSING & SANITIZATION
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));
@@ -141,7 +144,6 @@ app.use((req, res, next) => {
 
   next();
 });
-
 
 // SESSION SETUP (Secure Cookies)
 const sessionOptions = {
@@ -178,7 +180,7 @@ app.use((req, res, next) => {
 // Ignore favicon requests
 app.get("/favicon.ico", (req, res) => res.status(204).end());
 
-// ROUTES  
+// ROUTES
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
@@ -191,7 +193,7 @@ app.all("*splat", (req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
 });
 
-// ERROR HANDLER 
+// ERROR HANDLER
 app.use((err, req, res, next) => {
   console.log("--- ERROR CAUGHT ---");
   console.log(err.message);
@@ -237,6 +239,7 @@ app.use((err, req, res, next) => {
 });
 
 // Start Server
-app.listen(8080, () => {
-  console.log("Server is listening on port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}`);
 });
