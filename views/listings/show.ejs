@@ -1,0 +1,564 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Mapbox CSS -->
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.css" rel="stylesheet">
+
+<style>
+  /* Interactive Star Rating Styles */
+  .starability-slot {
+    display: block;
+    position: relative;
+    width: 150px;
+    min-height: 60px;
+    padding: 0;
+    border: none;
+    margin: 0 0 1rem 0;
+    font-size: 0;
+  }
+
+  .starability-slot legend {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #212529;
+  }
+
+  .starability-slot input {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .starability-slot label {
+    display: inline-block;
+    position: relative;
+    width: 30px;
+    height: 30px;
+    font-size: 0;
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ccc"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+  }
+
+  .starability-slot input:checked ~ label,
+  .starability-slot input:focus ~ label {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ffc107"/></svg>');
+  }
+
+  .starability-slot:hover input ~ label {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ffc107"/></svg>');
+  }
+
+  .starability-slot label:hover ~ label {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ccc"/></svg>');
+  }
+
+  /* Map height & width */
+  #map {
+    height: 400px;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  /* Wishlist Heart Button */
+  .wishlist-heart-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: transparent !important;
+    border: none !important;
+    padding: 0;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+  }
+
+  .wishlist-heart-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .wishlist-heart-btn i {
+    color: #fff;
+    font-size: 1.6rem;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  }
+
+  .wishlist-heart-btn i.fa-solid.text-danger {
+    color: #FF385C !important;
+  }
+
+  /* Booking Section */
+  .booking-box {
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+
+  .booking-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  /* Review Card Styling with proper padding */
+  .review-card {
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+    border: 1px solid #e5e5e5 !important;
+  }
+
+  .review-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .review-card .card-body {
+    padding: 1.25rem !important;
+  }
+</style>
+
+<div class="row mt-4">
+  <div class="col-12 col-md-8 col-lg-6 offset-md-2 offset-lg-3">
+
+    <!-- Title -->
+    <h3 class="mb-3 fw-semibold"><%= listing.title %></h3>
+
+    <!-- Image Container -->
+    <div class="mb-3 position-relative">
+      <img
+        src="<%= listing.image.url %>"
+        alt="<%= listing.title %>"
+        class="show-img"
+      />
+
+      <!-- Wishlist Heart Button -->
+      <% if(currUser) { %>
+        <button
+          type="button"
+          class="wishlist-heart-btn"
+          onclick="toggleWishlist('<%= listing._id %>')"
+          aria-label="Toggle Wishlist"
+        >
+          <i
+            id="heartIcon-<%= listing._id %>"
+            class="fa-heart fa-lg <%= userWishlist.includes(listing._id.toString()) ? 'fa-solid text-danger' : 'fa-regular' %>"
+          ></i>
+        </button>
+      <% } %>
+    </div>
+
+    <!-- Owner Name -->
+    <div class="mb-2">
+      <% if (listing.owner) { %>
+        <i>Hosted by <%= listing.owner.username %></i>
+      <% } else { %>
+        <i>Unknown Owner</i>
+      <% } %>
+    </div>
+
+    <!-- Listing Details -->
+    <div class="mb-3">
+      <p class="mb-2"><%= listing.description %></p>
+      <p class="mb-1 fw-semibold">
+        &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+      </p>
+      <p class="mb-1"><%= listing.location %></p>
+      <p class="mb-0"><%= listing.country %></p>
+    </div>  
+
+    <!-- Edit and Delete Buttons -->
+    <% if (
+      currUser &&
+      (
+        currUser.role === "admin" ||
+        (
+          listing.owner &&
+          String(listing.owner._id || listing.owner) === String(currUser._id)
+        )
+      )
+    ) { %>
+
+      <div class="d-flex gap-3 mt-4 mb-5">
+        <a href="/listings/<%= listing._id %>/edit" class="btn add-btn">
+          Edit
+        </a>
+        <form
+          method="POST"
+          action="/listings/<%= listing._id %>?_method=DELETE"
+          class="m-0"
+        >
+          <button class="btn btn-dark delete-btn">
+            Delete
+          </button>
+        </form>
+      </div>
+    <% } %>
+
+    <!-- Booking Section -->
+    <div class="booking-box mb-5">
+      <h5 class="mb-3">Book this stay</h5>
+      <% if(!currUser) { %>
+        <p class="text-muted">
+          Please <a href="/login">login</a> to book this listing.
+        </p>
+      <% } else { %>
+        <form
+          action="/listings/<%= listing._id %>/book"
+          method="POST"
+          id="bookingForm"
+        >
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="checkIn" class="form-label">
+                Check-in
+              </label>
+              <input
+                type="date"
+                name="checkIn"
+                id="checkIn"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="checkOut" class="form-label">
+                Check-out
+              </label>
+              <input
+                type="date"
+                name="checkOut"
+                id="checkOut"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Guests Input -->
+          <div class="mb-3">
+            <label for="guests" class="form-label">
+              Number of Guests
+            </label>
+
+            <input
+              type="number"
+              id="guests"
+              name="guests"
+              class="form-control"
+              min="1"
+              max="20"
+              value="1"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <span class="booking-price" id="priceSummary">
+              Select dates to see total
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100">
+            Book Now
+          </button>
+
+        </form>
+
+        <!-- Already Booked Dates -->
+        <% if(bookedDates && bookedDates.length > 0) { %>
+
+          <div class="mt-3">
+            <small class="text-muted">
+              <b>Already booked dates:</b>
+
+              <%= bookedDates.map(
+                d => new Date(d + "T00:00:00").toLocaleDateString("en-IN")
+              ).join(", ") %>
+            </small>
+          </div>
+        <% } %>
+      <% } %>
+    </div>
+    <hr>
+
+    <!-- Review Section -->
+    <div class="mb-5">
+      <h5 class="mb-3 fw-semibold">Leave a Review</h5>
+      <form
+        action="/listings/<%= listing._id %>/reviews"
+        method="POST"
+        novalidate
+        class="needs-validation w-100"
+      >
+
+        <!-- Rating Stars -->
+        <fieldset class="starability-slot mb-3">
+          <legend>Rating</legend>
+          <input type="radio" id="rate5" name="review[rating]" value="5" />
+          <label for="rate5" title="5 stars">5</label>
+
+          <input type="radio" id="rate4" name="review[rating]" value="4" />
+          <label for="rate4" title="4 stars">4</label>
+
+          <input type="radio" id="rate3" name="review[rating]" value="3" />
+          <label for="rate3" title="3 stars">3</label>
+
+          <input type="radio" id="rate2" name="review[rating]" value="2" />
+          <label for="rate2" title="2 stars">2</label>
+
+          <input type="radio" id="rate1" name="review[rating]" value="1" />
+          <label for="rate1" title="1 star">1</label>
+
+        </fieldset>
+
+        <!-- Comments -->
+        <div class="mb-3 w-100">
+
+          <label for="comment" class="form-label">
+            Comments
+          </label>
+          <textarea
+            name="review[comment]"
+            id="comment"
+            rows="4"
+            class="form-control w-100"
+            required
+          ></textarea>
+
+          <div class="invalid-feedback">
+            Please submit some comments for review
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="btn btn-outline-dark mb-4 px-4">
+          Submit
+        </button>
+      </form>
+      <hr/>
+
+      <!-- All Reviews Display Section -->
+      <h4 class="mb-3 fw-semibold">All Reviews</h4>
+      <% if(listing.reviews.length === 0) { %>
+        <div class="alert alert-secondary">
+          No reviews yet. Be the first to review!
+        </div>
+
+      <% } else { %>
+        <div class="row g-3">
+          <% for(let review of listing.reviews) { %>
+            <!-- FULL WIDTH CARD WITH PROPER PADDING -->
+            <div class="col-12">
+              <div class="card shadow-sm review-card">
+                <div class="card-body">
+                  <!-- Top Row: Username + Stars + Delete -->
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <h6 class="card-title fw-bold mb-1">
+                        <% if (review.author) { %>
+                          @<%= review.author.username %>
+                        <% } else { %>
+                          @unknown
+                        <% } %>
+                      </h6>
+
+                      <!-- Star Rating -->
+                      <div>
+                        <% for(let i = 1; i <= 5; i++) { %>
+                          <% if(i <= review.rating) { %>
+                            <i class="fa-solid fa-star text-warning"></i>
+                          <% } else { %>
+                            <i class="fa-solid fa-star text-secondary"></i>
+                          <% } %>
+                        <% } %>
+                      </div>
+                    </div>
+
+                    <!-- Delete Button (Only for Author) -->
+                    <% if (currUser && review.author && currUser._id.equals(review.author._id)) { %>
+                      <form
+                        method="POST"
+                        action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                        class="m-0"
+                      >
+                        <button class="btn btn-sm btn-dark px-3">
+                          Delete
+                        </button>
+                      </form>
+                    <% } %>
+                  </div>
+
+                  <!-- Comment -->
+                  <p class="card-text text-muted mt-2 mb-0">
+                    <%= review.comment %>
+                  </p>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- MAP SECTION -->
+    <div class="mb-5 mt-4">
+      <h3 class="mb-3 fw-semibold">Where you'll be</h3>
+      <div id="map"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mapbox -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js"></script>
+<script>
+  const mapToken = "<%= process.env.MAP_TOKEN %>";
+
+  const coordinates = <%- listing.geometry && listing.geometry.coordinates
+    ? JSON.stringify(listing.geometry.coordinates)
+    : '[77.2090, 28.6139]' %>;
+
+  const listingLocation = "<%= listing.location %>";
+  const listingTitle = "<%= listing.title %>";
+
+  mapboxgl.accessToken = mapToken;
+
+  const map = new mapboxgl.Map({
+    container: "map",
+    style: "mapbox://styles/mapbox/streets-v12",
+    center: coordinates,
+    zoom: 10,
+  });
+
+  const marker = new mapboxgl.Marker({
+    color: "red",
+  })
+    .setLngLat(coordinates)
+    .setPopup(
+      new mapboxgl.Popup({
+        offset: 25,
+      }).setHTML(
+        `<h4>${listingTitle}</h4><p>${listingLocation} - Exact Location provided after booking</p>`
+      )
+    )
+    .addTo(map);
+</script>
+
+<!-- Wishlist Toggle Script -->
+<script>
+  async function toggleWishlist(listingId) {
+    try {
+      const res = await fetch(`/wishlist/${listingId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await res.json();
+
+      const heartIcon = document.getElementById(
+        `heartIcon-${listingId}`
+      );
+
+      if (data.added) {
+        heartIcon.classList.remove("fa-regular");
+        heartIcon.classList.add("fa-solid", "text-danger");
+      } else {
+        heartIcon.classList.remove("fa-solid", "text-danger");
+        heartIcon.classList.add("fa-regular");
+      }
+
+    } catch (err) {
+      console.error("Wishlist toggle failed", err);
+    }
+  }
+</script>
+
+<!-- Booking Price Calculator + Booked Dates Validation -->
+<script>
+  const bookedDates = <%- JSON.stringify(bookedDates || []) %>;
+
+  const checkInInput = document.getElementById("checkIn");
+  const checkOutInput = document.getElementById("checkOut");
+
+  const priceSummary = document.getElementById("priceSummary");
+
+  const pricePerNight = Number("<%= listing.price %>");
+
+  const today = new Date().toISOString().split("T")[0];
+
+  if (checkInInput) {
+    checkInInput.min = today;
+  }
+
+  if (checkOutInput) {
+    checkOutInput.min = today;
+  }
+
+  function validateBookedDates() {
+    if (!checkInInput || !checkOutInput) {
+      return;
+    }
+
+    if (bookedDates.includes(checkInInput.value)) {
+      alert(
+        "Check-in date is already booked! Please choose another date."
+      );
+
+      checkInInput.value = "";
+    }
+  }
+
+  function updatePrice() {
+    if (!checkInInput || !checkOutInput || !priceSummary) {
+      return;
+    }
+
+    const checkIn = new Date(checkInInput.value);
+    const checkOut = new Date(checkOutInput.value);
+
+    if (
+      isNaN(checkIn) ||
+      isNaN(checkOut) ||
+      checkIn >= checkOut
+    ) {
+      priceSummary.textContent = "Select dates to see total";
+      return;
+    }
+
+    const nights = Math.round(
+      (checkOut - checkIn) / (1000 * 60 * 60 * 24)
+    );
+
+    const total = Math.round(
+      pricePerNight * nights * 1.18
+    );
+
+    priceSummary.textContent =
+      `₹ ${pricePerNight.toLocaleString("en-IN")} × ${nights} night(s) + 18% GST = ₹ ${total.toLocaleString("en-IN")}`;
+  }
+
+  if (checkInInput && checkOutInput) {
+    checkInInput.addEventListener("change", () => {
+      validateBookedDates();
+      updatePrice();
+    });
+
+    checkOutInput.addEventListener("change", () => {
+      validateBookedDates();
+      updatePrice();
+    });
+
+  }
+  
+  // Update Price 
+  updatePrice();
+</script>

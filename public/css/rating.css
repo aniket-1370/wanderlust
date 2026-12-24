@@ -1,0 +1,51 @@
+/* Starability Slot CSS (Interactive Stars) */
+.starability-slot {
+  display: block;
+  position: relative;
+  width: 150px;
+  min-height: 60px;
+  padding: 0;
+  border: none;
+  margin: 0 0 1rem 0;
+  font-size: 0; 
+}
+
+.starability-slot legend {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #212529;
+}
+
+.starability-slot input {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.starability-slot label {
+  display: inline-block;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  font-size: 0;
+  cursor: pointer;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ccc"/></svg>');
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+}
+
+.starability-slot input:checked ~ label,
+.starability-slot input:focus ~ label {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ffc107"/></svg>');
+}
+
+.starability-slot:hover input ~ label {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ffc107"/></svg>');
+}
+
+.starability-slot label:hover ~ label {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,55 79,88 50,68 21,88 32,55 5,35 39,35" fill="%23ccc"/></svg>');
+}

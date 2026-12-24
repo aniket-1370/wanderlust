@@ -1,0 +1,133 @@
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+.container {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar {
+    height: 5rem;
+    background-color: var(--bs-body-bg);
+    border-bottom: 1px solid #EBEBEB !important;
+}
+
+.fa-compass {
+    color: #FF385C;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: var(--bs-body-color) !important;
+}
+
+/* Footer */
+.f-info-links a { 
+    text-decoration: none;
+    color: var(--bs-body-color);
+}
+
+.f-info-links a:hover { 
+    text-decoration: underline;
+    color: #FF385C;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.f-info {
+    text-align: center;
+    height: 8rem;
+    background-color: var(--bs-secondary-bg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+    margin-top: 3rem; 
+}
+
+/* Listing Cards */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+    background-color: transparent !important;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text p {
+    font-weight: 400;
+}
+
+.listing-link {
+    text-decoration: none;
+}
+
+/* Buttons - Airbnb Coral Red */
+.add-btn {
+    background-color: #FF385C !important;
+    border: none !important;
+    border-radius: 8px !important;        
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important; 
+    padding: 0.5rem 1rem !important;         
+    color: white !important;   
+    text-decoration: none !important; 
+    display: inline-block;
+    transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+    background-color: #E31C5F !important;
+    color: white !important;
+}
+
+.delete-btn {
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.show-img {
+    height: 25rem; 
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1rem; 
+}
+
+.mb-5 {
+    margin-bottom: 3rem !important;
+}
+
+/* Map */
+#map {
+   height: 400px;
+   width: 100%;
+   border-radius: 1rem;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h3 class="mb-4">
+    My Wishlist <i class="fa-solid fa-heart text-danger"></i>
+  </h3>
+
+  <% if (!wishlist || wishlist.length === 0) { %>
+    <div class="alert alert-secondary">
+      Your wishlist is empty. Start exploring and save your favorite listings!
+      <br>
+      <a href="/listings" class="btn btn-dark mt3">
+        Explore Listings
+      </a>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+      <% for (let listing of wishlist) { %>
+        <% if (listing) { %>
+          <div class="col mb-4">
+            <a href="/listings/<%= listing._id %>" class="listing-link">
+              <div class="card listing-card">
+                <img
+                  src="<%= listing.image && listing.image.url ? listing.image.url : 'https://via.placeholder.com/400x300' %>"
+                  class="card-img-top"
+                  alt="listing_image"
+                  style="height: 20rem; object-fit: cover;"
+                />
+                <div class="card-body">
+                  <p class="card-text">
+                    <b><%= listing.title %></b>
+                    <br>
+                    ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        <% } %>
+      <% } %>
+    </div>
+  <% } %>
+</div>

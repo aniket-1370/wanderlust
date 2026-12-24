@@ -1,0 +1,236 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top py-2">
+  <div class="container-fluid">
+    <div class="d-flex align-items-center">
+      <a class="navbar-brand me-2" href="/listings">
+        <i class="fa-regular fa-compass" style="color: #FF385C; font-size: 2rem;"></i>
+      </a>
+      <a class="nav-link brand-text" href="/listings"><b>wanderlust</b></a>
+    </div>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      
+      <div class="mx-auto my-2 my-lg-0 search-wrapper position-relative">
+        <form class="d-flex" role="search" action="/listings" method="GET">
+          <input 
+            class="form-control me-2 search-input" 
+            type="search" 
+            name="search" 
+            id="searchInput"
+            placeholder="Search destinations" 
+            aria-label="Search"
+            value="<%= typeof search !== 'undefined' ? search : '' %>"
+            autocomplete="off"
+          />
+          <button class="btn btn-search" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </form>
+
+        <div id="suggestionsBox" class="suggestions-box"></div>
+      </div>
+
+      <div class="navbar-nav ms-auto align-items-center">
+        <a class="nav-link me-3 nav-hover" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser) { %>
+          <a class="nav-link me-2 nav-hover" href="/signup"><b>Signup</b></a>
+          <a class="nav-link nav-hover" href="/login"><b>Login</b></a>
+        <% } %>
+        <% if(currUser) { %>
+          <a class="nav-link me-3 nav-hover" href="/wishlist">
+            <b>Wishlist</b>
+          </a>
+          <a class="nav-link me-3 nav-hover" href="/logout"><b>Logout</b></a>
+        <% } %>
+
+        <button 
+          type="button" 
+          id="darkModeToggle" 
+          class="btn btn-link nav-link p-0 ms-2 dark-toggle" 
+          aria-label="Toggle Dark Mode"
+          title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon" id="darkModeIcon" style="font-size: 1.2rem;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Brand Text & Icon */
+  .brand-text {
+    color: #FF385C !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-text:hover {
+    color: #E31C5F !important;
+  }
+
+  .search-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Search Input - Airbnb Pill Style */
+  .search-input {
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid #FF385C;
+    text-align: center;
+    font-size: 0.9rem;
+    width: 300px;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.2);
+    border-color: #FF385C;
+  }
+
+  /* Search Button */
+  .btn-search {
+    background-color: #FF385C;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid #FF385C;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .btn-search:hover,
+  .btn-search:focus,
+  .btn-search:active {
+    background-color: #E31C5F !important;
+    color: #fff !important;
+    border-color: #E31C5F !important;
+  }
+
+  .btn-search i {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+
+  /* Right side nav links hover */
+  .nav-hover {
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 20px;
+    padding: 0.4rem 0.75rem !important;
+  }
+
+  .nav-hover:hover {
+    color: #FF385C !important;
+    background-color: #FFF0F3;
+  }
+
+  .dark-toggle:hover {
+    color: #FF385C !important;
+  }
+
+  /* Suggestions Dropdown */
+  .suggestions-box {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    width: 300px;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+  }
+
+  .suggestions-box .suggestion-item {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+
+  .suggestions-box .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestions-box .suggestion-item:hover {
+    background-color: var(--bs-tertiary-bg);
+  }
+
+  .suggestions-box .suggestion-item small {
+    color: var(--bs-secondary-color);
+    display: block;
+    font-size: 0.75rem;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+    const suggestionsBox = document.getElementById("suggestionsBox");
+    if (!searchInput || !suggestionsBox) return;
+    let debounceTimer;
+    function debounce(func, delay = 300) {
+      return function (...args) {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => func.aply(this, args), delay);
+      };
+    }
+
+    searchInput.addEventListener("input", debounce(async function () {
+      const query = this.value.trim();
+      if (query.length < 2) {
+        suggestionsBox.style.display = "none";
+        suggestionsBox.innerHTML = "";
+        return;
+      }
+
+      try {
+        const res = await fetch(`/listings/suggestions?search=${encodeURIComponent(query)}`);
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          suggestionsBox.style.display = "none";
+          return;
+        }
+
+        suggestionsBox.innerHTML = data
+          .map(
+            (item) =>
+              `<div class="suggestion-item" onclick="selectSuggestion('${item.title.replace(/'/g, "\\'")}')">
+                 ${item.title}
+                 <small>${item.location}, ${item.country}</small>
+               </div>`
+          )
+          .join("");
+
+        suggestionsBox.style.display = "block";
+      } catch (err) {
+        console.error("Suggestion fetch failed", err);
+      }
+    }, 300));
+
+    window.selectSuggestion = function (title) {
+      searchInput.value = title;
+      suggestionsBox.style.display = "none";
+      searchInput.closest("form").submit();
+    };
+
+    document.addEventListener("click", function (e) {
+      if (!suggestionsBox.contains(e.target) && e.target !== searchInput) {
+        suggestionsBox.style.display = "none";
+      }
+    });
+  });
+</script>    

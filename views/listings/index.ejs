@@ -1,0 +1,340 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  #filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-left: 0.75rem;
+  }
+
+  .filter {
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .filter:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .filter i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .filter p {
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  /* Tax Toggle Box */
+  .tax-toggle {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: #fff;
+  }
+
+  .tax-toggle span {
+    margin-right: 0.5rem;
+  }
+
+  .tax-toggle .form-check-input {
+    cursor: pointer;
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  /* Category Badge Styling */
+  .category-badge {
+    background-color: #FF385C;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    text-transform: capitalize;
+  }
+
+  /* Wishlist Heart Button */
+  .card-wishlist-btn {
+    background: transparent !important;
+    border: none !important;
+    padding: 0;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+  }
+  .card-wishlist-btn:hover {
+    transform: scale(1.15);
+  }
+  .card-wishlist-btn i {
+    color: #fff;
+    font-size: 1.4rem;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  }
+  .card-wishlist-btn i.fa-solid.text-danger {
+    color: #FF385C !important;
+  }
+
+  /* Pagination Styling */
+  .pagination .page-link {
+    color: #FF385C;
+    border-radius: 8px;
+    margin: 0 3px;
+    border: 1px solid #FF385C;
+  }
+
+  .pagination .page-item.active .page-link {
+    background-color: #FF385C;
+    border-color: #FF385C;
+    color: #fff;
+  }
+
+  .pagination .page-item.disabled .page-link {
+    color: #aaa;
+    border-color: #ddd;
+    pointer-events: none;
+  }
+
+  .pagination .page-link:hover {
+    background-color: #FF385C;
+    color: #fff;
+    border-color: #FF385C;
+  }
+</style>
+
+<div class="container">
+  <!-- FILTERS SECTION -->
+  <div id="filters" class="px-3">
+    <a href="/listings" class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </a>
+    <a href="/listings?category=rooms" class="filter">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </a>
+    <a href="/listings?category=iconic-cities" class="filter">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </a>
+    <a href="/listings?category=mountains" class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </a>
+    <a href="/listings?category=castles" class="filter">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castles</p>
+    </a>
+    <a href="/listings?category=amazing-pools" class="filter">
+      <div><i class="fa-solid fa-person-swimming"></i></div>
+      <p>Amazing Pools</p>
+    </a>
+    <a href="/listings?category=camping" class="filter">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </a>
+    <a href="/listings?category=farms" class="filter">
+      <div><i class="fa-solid fa-tractor"></i></div>
+      <p>Farms</p>
+    </a>
+    <a href="/listings?category=arctic" class="filter">
+      <div><i class="fa-regular fa-snowflake"></i></div>
+      <p>Arctic</p>
+    </a>
+    <a href="/listings?category=domes" class="filter">
+      <div><i class="fa-solid fa-igloo"></i></div>
+      <p>Domes</p>
+    </a>
+    <a href="/listings?category=boats" class="filter">
+      <div><i class="fa-solid fa-ship"></i></div>
+      <p>Boats</p>
+    </a>
+
+    <!-- Tax Toggle (Right Side) -->
+    <div class="tax-toggle">
+      <span>Display total after taxes</span>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" id="taxSwitch">
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTINGS GRID -->
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% if(allListings.length === 0) { %>
+      <div class="col-12 text-center mt-5">
+        <h4>No listings found</h4>
+        <p class="text-muted">Try a different category or <a href="/listings">view all listings</a>.</p>
+      </div>
+    <% } else { %>
+      <% for(let listing of allListings) { %>
+        <div class="col mb-4">
+          <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card listing-card">
+              <img
+                src="<%= listing.image.url %>"
+                class="card-img-top"
+                alt="listing_image"
+                style="height: 20rem; object-fit: cover;"
+              />
+
+              <!-- Category Badge (Top-Left) + Heart Button (Top-Right) -->
+              <div class="card-img-overlay d-flex justify-content-between align-items-start p-3">
+                <span class="badge category-badge">
+                  <%= listing.category
+                      ? listing.category
+                          .split("-")
+                          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                          .join(" ")
+                      : "Trending" %>
+                </span>
+
+                <% if(currUser) { %>
+                  <button 
+                    type="button"
+                    class="card-wishlist-btn"
+                    onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist('<%= listing._id %>')"
+                    aria-label="Toggle Wishlist"
+                  >
+                    <i 
+                      id="heartIcon-<%= listing._id %>" 
+                      class="fa-heart <%= currUser.wishlist.includes(listing._id.toString()) ? 'fa-solid text-danger' : 'fa-regular' %>"
+                    ></i>
+                  </button>
+                <% } %>
+              </div>
+
+              <div class="card-body">
+                <p class="card-text">
+                  <b><%= listing.title %></b>
+                  <br>
+                  <span class="price-display" data-price="<%= listing.price %>">
+                    ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+                  </span>
+                  <br>
+                  <% if (typeof listing.averageRating !== "undefined") { %>
+                    <small class="text-muted">
+                      <% if (listing.numReviews > 0) { %>
+                        ⭐ <%= listing.averageRating %> (<%= listing.numReviews %> reviews)
+                      <% } else { %>
+                        New • No reviews yet
+                      <% } %>
+                    </small>
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    <% } %>
+  </div>
+
+  <!-- PAGINATION -->
+  <% if (typeof totalPages !== "undefined" && totalPages > 1) { %>
+    <nav aria-label="Page navigation">
+      <ul class="pagination justify-content-center my-4">
+        <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+          <a 
+            class="page-link" 
+            href="?page=<%= currentPage - 1 %>&search=<%= search %>&category=<%= category %>&sort=<%= sort %>"
+          >
+            &laquo; Previous
+          </a>
+        </li>
+
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+            <a 
+              class="page-link" 
+              href="?page=<%= i %>&search=<%= search %>&category=<%= category %>&sort=<%= sort %>"
+            >
+              <%= i %>
+            </a>
+          </li>
+        <% } %>
+        <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+          <a 
+            class="page-link" 
+            href="?page=<%= currentPage + 1 %>&search=<%= search %>&category=<%= category %>&sort=<%= sort %>"
+          >
+            Next &raquo;
+          </a>
+        </li>
+      </ul>
+    </nav>
+  <% } %>
+</div>
+
+<!-- Tax Toggle Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const taxSwitch = document.getElementById("taxSwitch");
+
+    function updatePrices(isChecked) {
+      const priceElements = document.querySelectorAll(".price-display");
+
+      priceElements.forEach((el) => {
+        const basePrice = Number(el.getAttribute("data-price"));
+        if (isChecked) {
+          const total = Math.round(basePrice * 1.18);
+          el.innerHTML = `₹ ${total.toLocaleString("en-IN")} / night <small class="text-muted">(incl. taxes)</small>`;
+        } else {
+          el.innerHTML = `₹ ${basePrice.toLocaleString("en-IN")} / night`;
+        }
+      });
+    }
+
+    if (taxSwitch) {
+      taxSwitch.addEventListener("change", function () {
+        updatePrices(this.checked);
+      });
+    }
+  });
+</script>
+
+<!-- Wishlist Toggle Script -->
+<script>
+  async function toggleWishlist(listingId) {
+    try {
+      const res = await fetch(`/wishlist/${listingId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const data = await res.json();
+      const heartIcon = document.getElementById(`heartIcon-${listingId}`);
+
+      if (data.added) {
+        heartIcon.classList.remove("fa-regular");
+        heartIcon.classList.add("fa-solid", "text-danger");
+      } else {
+        heartIcon.classList.remove("fa-solid", "text-danger");
+        heartIcon.classList.add("fa-regular");
+      }
+    } catch (err) {
+      console.error("Wishlist toggle failed", err);
+    }
+  }
+</script>
