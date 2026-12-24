@@ -48,7 +48,6 @@ async function main() {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// ADDED: Trust proxy for Render/Railway deployment
 app.set("trust proxy", 1);
 
 // SECURITY: HELMET (HTTP Headers)
