@@ -187,22 +187,34 @@ The application has separate models for:
 
 ## Screenshots
 
-Add your actual project screenshots inside a `screenshots/` directory and update these image paths.
+### Home Page
 
-| Page             | Screenshot                         |
-| ---------------- | ---------------------------------- |
-| Home Page        | `screenshots/homepage.png`         |
-| Listings Page    | `screenshots/listings.png`         |
-| Property Details | `screenshots/property-details.png` |
-| Booking Page     | `screenshots/booking.png`          |
-| Login Page       | `screenshots/login.png`            |
-| Map Page         | `screenshots/map.png`              |
+![Home Page](./screenshots/homepage.png)
 
-Example:
+### Listings Page
 
-```markdown
-![Home Page](screenshots/homepage.png)
+![Listings Page](./screenshots/listings.png)
+
+### Property Details
+
+![Property Details](./screenshots/property-details.png)
+
+### Booking Page
+
+![Booking Page](./screenshots/booking.png)
+
+### Login Page
+
+![Login Page](./screenshots/login-page.png)
+
+### Map View
+
+![Map View](./screenshots/map.png)
+
 ```
+Example :
+
+![Home Page](./screenshots/homepage.png)
 
 ## Future Improvements
 
@@ -222,3 +234,4 @@ Example:
 ## License
 
 This project is developed for educational and portfolio purposes.
+```
