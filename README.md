@@ -196,9 +196,7 @@ The application has separate models for:
 
 Example:
 
-```markdown
 ![Home Page](./screenshots/homepage.png)
-```
 
 ## Future Improvements
 
