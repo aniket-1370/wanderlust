@@ -6,6 +6,8 @@ Wanderlust is a full-stack vacation rental web application where users can explo
 
 The application includes role-based access control, booking availability protection, server-side validation, pagination, and security enhancements.
 
+Website Link : `https://wanderlust-vvao.onrender.com`
+
 ## Features
 
 ### Authentication & Authorization
@@ -194,7 +196,7 @@ Add your actual project screenshots inside a `screenshots/` directory and update
 | Property Details | `screenshots/property-details.png` |
 | Booking Page     | `screenshots/booking.png`          |
 | Login Page       | `screenshots/login.png`            |
-| Admin Dashboard  | `screenshots/admin-dashboard.png`  |
+| Map Page         | `screenshots/map.png`              |
 
 Example:
 
