@@ -185,41 +185,36 @@ The application has separate models for:
 - Booking Slots
 - Reviews
 
-## Screenshots
+| Page             | Screenshot                           |
+| ---------------- | ------------------------------------ |
+| Home Page        | `./screenshots/homepage.png`         |
+| Listings Page    | `./screenshots/listings.png`         |
+| Property Details | `./screenshots/property-details.png` |
+| Booking Page     | `./screenshots/booking.png`          |
+| Login Page       | `./screenshots/login.png`            |
+| Admin Dashboard  | `./screenshots/admin-dashboard.png`  |
 
-| Page             | Screenshot             |
-| ---------------- | ---------------------- |
-| Home Page        | `homepage.png`         |
-| Listings Page    | `listings.png`         |
-| Property Details | `property-details.png` |
-| Booking Page     | `booking.png`          |
-| Login Page       | `login-page.png`       |
-| Admin Dashboard  | `admin-dashboard.png`  |
+Example:
 
-```
-xample:
-
+```markdown
 ![Home Page](./screenshots/homepage.png)
+```
 
-Payment gateway integration.
+## Future Improvements
 
-Booking confirmation emails.
+- Payment gateway integration.
+- Booking confirmation emails.
+- Advanced user dashboard.
+- More comprehensive admin analytics.
+- Deployment and production monitoring.
 
-Advanced user dashboard.
+## Author
 
-More comprehensive admin analytics.
+**Aniket Kumar**
 
-Deployment and production monitoring.
+- GitHub: https://github.com/aniket-1370
+- LinkedIn: https://linkedin.com/in/aniket-kumar-5387942a3/
 
-Author
-
-Aniket Kumar
-
-GitHub: https://github.com/aniket-1370
-
-LinkedIn: https://linkedin.com/in/aniket-kumar-5387942a3/
-
-License
+## License
 
 This project is developed for educational and portfolio purposes.
-```
