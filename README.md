@@ -197,26 +197,29 @@ The application has separate models for:
 | Admin Dashboard  | `admin-dashboard.png`  |
 
 ```
-Example :
+xample:
 
 ![Home Page](./screenshots/homepage.png)
 
-## Future Improvements
+Payment gateway integration.
 
-- Payment gateway integration.
-- Booking confirmation emails.
-- Advanced user dashboard.
-- More comprehensive admin analytics.
-- Deployment and production monitoring.
+Booking confirmation emails.
 
-## Author
+Advanced user dashboard.
 
-**Aniket Kumar**
+More comprehensive admin analytics.
 
-- GitHub: https://github.com/aniket-1370
-- LinkedIn: https://linkedin.com/in/aniket-kumar-5387942a3/
+Deployment and production monitoring.
 
-## License
+Author
+
+Aniket Kumar
+
+GitHub: https://github.com/aniket-1370
+
+LinkedIn: https://linkedin.com/in/aniket-kumar-5387942a3/
+
+License
 
 This project is developed for educational and portfolio purposes.
 ```
