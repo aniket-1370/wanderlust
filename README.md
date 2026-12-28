@@ -187,29 +187,14 @@ The application has separate models for:
 
 ## Screenshots
 
-### Home Page
-
-![Home Page](./screenshots/homepage.png)
-
-### Listings Page
-
-![Listings Page](./screenshots/listings.png)
-
-### Property Details
-
-![Property Details](./screenshots/property-details.png)
-
-### Booking Page
-
-![Booking Page](./screenshots/booking.png)
-
-### Login Page
-
-![Login Page](./screenshots/login-page.png)
-
-### Map View
-
-![Map View](./screenshots/map.png)
+| Page             | Screenshot             |
+| ---------------- | ---------------------- |
+| Home Page        | `homepage.png`         |
+| Listings Page    | `listings.png`         |
+| Property Details | `property-details.png` |
+| Booking Page     | `booking.png`          |
+| Login Page       | `login-page.png`       |
+| Admin Dashboard  | `admin-dashboard.png`  |
 
 ```
 Example :
